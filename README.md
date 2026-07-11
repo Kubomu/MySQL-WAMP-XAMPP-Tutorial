@@ -1,6 +1,14 @@
-﻿# MySQL WAMP XAMPP Tutorial
+# MySQL WAMP XAMPP Tutorial
 
 A comprehensive educational resource for developers learning MySQL database management using WAMP and XAMPP local development environments.
+
+---
+
+**Read this as a website:** [kubomu.github.io/MySQL-WAMP-XAMPP-Tutorial](https://kubomu.github.io/MySQL-WAMP-XAMPP-Tutorial/)
+
+**Test yourself:** [Interactive self-check quiz](https://kubomu.github.io/MySQL-WAMP-XAMPP-Tutorial/self-check.html)
+
+---
 
 ## About This Repository
 
@@ -27,8 +35,43 @@ This repository provides step-by-step tutorials, best practices, and practical e
 
 ## Repository Structure
 
- MySQL-WAMP-XAMPP-Tutorial/    01-environment-setup/   wamp-installation.md   xampp-installation.md   mysql-configuration.md   troubleshooting.md    02-mysql-basics/   database-creation.md   tables-and-schemas.md   data-types.md   sql-queries/   SELECT-queries.sql   INSERT-UPDATE-DELETE.sql   JOIN-operations.sql    03-phpMyAdmin/   navigating-phpmyadmin.md   import-export-databases.md   user-management.md    04-practical-projects/   simple-blog-database/   e-commerce-schema/   user-authentication-system/    05-best-practices/   database-design.md   security-practices.md   backup-strategies.md   performance-optimization.md    06-common-issues/   port-conflicts.md   connection-errors.md   migration-between-stacks.md    resources/  sample-databases/  useful-queries.sql  cheat-sheets/
-
+```
+MySQL-WAMP-XAMPP-Tutorial/
+  01-environment-setup/
+    wamp-installation.md
+    xampp-installation.md
+    mysql-configuration.md
+    troubleshooting.md
+  02-mysql-basics/
+    database-creation.md
+    tables-and-schemas.md
+    data-types.md
+    sql-queries/
+      SELECT-queries.sql
+      INSERT-UPDATE-DELETE.sql
+      JOIN-operations.sql
+  03-phpMyAdmin/
+    navigating-phpmyadmin.md
+    import-export-databases.md
+    user-management.md
+  04-practical-projects/
+    simple-blog-database/
+    e-commerce-schema/
+    user-authentication-system/
+  05-best-practices/
+    database-design.md
+    security-practices.md
+    backup-strategies.md
+    performance-optimization.md
+  06-common-issues/
+    port-conflicts.md
+    connection-errors.md
+    migration-between-stacks.md
+  resources/
+    sample-databases/
+    useful-queries.sql
+    cheat-sheets/
+```
 
 ## Getting Started
 
