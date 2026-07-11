@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MySQL, WAMP and XAMPP Self-Check Quiz</title>
+<style>
+  :root {
+    --bg:#f6f8fa; --card:#ffffff; --text:#1f2328; --muted:#656d76;
+    --border:#d0d7de; --accent:#0969da; --ok:#1a7f37; --okbg:#dafbe1;
+    --bad:#cf222e; --badbg:#ffebe9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#8b949e;
+      --border:#30363d; --accent:#4493f8; --ok:#3fb950; --okbg:#12261e;
+      --bad:#f85149; --badbg:#25171c;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; line-height:1.5; }
+  main { max-width:780px; margin:0 auto; padding:32px 20px 80px; }
+  header h1 { margin:0 0 8px; font-size:1.9rem; }
+  header p { color:var(--muted); margin:0 0 8px; }
+  .back { display:inline-block; margin-top:8px; color:var(--accent); text-decoration:none; font-size:.95rem; }
+  .back:hover { text-decoration:underline; }
+  .scorebar { position:sticky; top:0; background:var(--bg); padding:12px 0; margin:16px 0 8px;
+    border-bottom:1px solid var(--border); font-weight:600; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 18px 6px; margin:18px 0; }
+  .card h3 { margin:0 0 14px; font-size:1.1rem; }
+  .options { display:flex; flex-direction:column; gap:10px; }
+  .option { text-align:left; padding:12px 14px; border:1px solid var(--border); border-radius:8px;
+    background:transparent; color:var(--text); font-size:1rem; cursor:pointer; transition:border-color .15s, background .15s; }
+  .option:hover:not(:disabled) { border-color:var(--accent); }
+  .option:disabled { cursor:default; }
+  .option.correct { border-color:var(--ok); background:var(--okbg); color:var(--ok); font-weight:600; }
+  .option.wrong { border-color:var(--bad); background:var(--badbg); color:var(--bad); }
+  .explain { margin:14px 2px 12px; padding:10px 12px; border-left:3px solid var(--accent);
+    background:rgba(9,105,218,.06); border-radius:0 6px 6px 0; color:var(--muted); font-size:.95rem; }
+  .result { margin-top:24px; padding:20px; text-align:center; background:var(--card);
+    border:1px solid var(--border); border-radius:12px; font-size:1.15rem; font-weight:600; display:none; }
+  .result button { margin-top:12px; padding:10px 18px; border:1px solid var(--border); border-radius:8px;
+    background:var(--accent); color:#fff; font-size:1rem; cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+    <a class="back" id="back" href="#"></a>
+  </header>
+  <div class="scorebar" id="scorebar">Answered 0 of 0</div>
+  <div id="quiz"></div>
+  <div class="result" id="result"></div>
+</main>
+<script>
+const QUIZ = {
+  title: "MySQL, WAMP and XAMPP Self-Check",
+  subtitle: "Eight questions on the ideas in this tutorial. Pick an answer to see if you are right and why.",
+  back: { text: "Back to the tutorial", href: "index.html" },
+  questions: [
+    {
+      q: "Which platforms does WAMP run on?",
+      options: ["Windows only", "macOS only", "Linux only", "Every platform"],
+      answer: 0,
+      explain: "The W in WAMP stands for Windows. It is Windows-only. XAMPP is the cross-platform option."
+    },
+    {
+      q: "Which platforms does XAMPP run on?",
+      options: ["Windows only", "Windows, macOS, and Linux", "macOS only", "It is not a stack, it is a database"],
+      answer: 1,
+      explain: "XAMPP is cross-platform, which is why you would choose it over WAMP when you are not on Windows."
+    },
+    {
+      q: "What is the default port for MySQL?",
+      options: ["80", "443", "3306", "8080"],
+      answer: 2,
+      explain: "MySQL listens on 3306 by default. Apache uses 80. A clash on 3306 is a common reason MySQL will not start."
+    },
+    {
+      q: "Which tool gives you a web interface to manage MySQL in WAMP and XAMPP?",
+      options: ["phpMyAdmin", "Microsoft SQL Server Management Studio", "pgAdmin", "FileZilla"],
+      answer: 0,
+      explain: "phpMyAdmin is the browser-based tool bundled with both stacks for creating databases, tables, and users."
+    },
+    {
+      q: "What does CRUD stand for?",
+      options: ["Create, Read, Update, Delete", "Copy, Run, Undo, Deploy", "Connect, Read, Use, Drop", "Create, Report, Update, Deploy"],
+      answer: 0,
+      explain: "Create, Read, Update, Delete are the four basic operations you perform on data in a database."
+    },
+    {
+      q: "To combine related rows from two tables in a query, which do you use?",
+      options: ["A UNION", "A JOIN", "A MERGE", "A BIND"],
+      answer: 1,
+      explain: "A JOIN links rows from different tables using a related column, such as a shared id."
+    },
+    {
+      q: "A common cause of 'MySQL will not start' on WAMP or XAMPP is:",
+      options: ["A typo in your SQL", "A port conflict on 3306", "A missing README file", "Browser cache"],
+      answer: 1,
+      explain: "Another program already using port 3306 stops MySQL from starting. Free the port or change MySQL's port."
+    },
+    {
+      q: "In the user authentication project, how should passwords be stored?",
+      options: ["As plain text", "Hashed, never as plain text", "Emailed to the user", "In a browser cookie"],
+      answer: 1,
+      explain: "Always store a hash of the password, never the password itself, so a leaked database does not expose real passwords."
+    }
+  ]
+};
+
+document.getElementById("title").textContent = QUIZ.title;
+document.getElementById("subtitle").textContent = QUIZ.subtitle;
+const backEl = document.getElementById("back");
+backEl.textContent = QUIZ.back.text;
+backEl.href = QUIZ.back.href;
+
+const quizEl = document.getElementById("quiz");
+const scorebar = document.getElementById("scorebar");
+const resultEl = document.getElementById("result");
+const total = QUIZ.questions.length;
+let answered = 0, correct = 0;
+
+QUIZ.questions.forEach((item, qi) => {
+  const card = document.createElement("section");
+  card.className = "card";
+  const h = document.createElement("h3");
+  h.textContent = (qi + 1) + ". " + item.q;
+  card.appendChild(h);
+  const opts = document.createElement("div");
+  opts.className = "options";
+  item.options.forEach((opt, oi) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.type = "button";
+    btn.textContent = opt;
+    btn.addEventListener("click", () => choose(card, opts, btn, oi, item));
+    opts.appendChild(btn);
+  });
+  card.appendChild(opts);
+  quizEl.appendChild(card);
+});
+updateBar();
+
+function choose(card, opts, btn, oi, item) {
+  if (card.dataset.done) return;
+  card.dataset.done = "1";
+  answered++;
+  const isRight = oi === item.answer;
+  if (isRight) { btn.classList.add("correct"); correct++; }
+  else { btn.classList.add("wrong"); opts.children[item.answer].classList.add("correct"); }
+  Array.from(opts.children).forEach((b) => { b.disabled = true; });
+  const ex = document.createElement("p");
+  ex.className = "explain";
+  ex.textContent = (isRight ? "Correct. " : "Not quite. ") + item.explain;
+  card.appendChild(ex);
+  updateBar();
+}
+
+function updateBar() {
+  scorebar.textContent = "Answered " + answered + " of " + total + "   |   Score " + correct + "/" + total;
+  if (answered === total) showResult();
+}
+
+function showResult() {
+  const pct = Math.round((correct / total) * 100);
+  let msg;
+  if (pct === 100) msg = "Perfect score. You have got the fundamentals down.";
+  else if (pct >= 70) msg = "Nice work. Review the ones you missed and you are set.";
+  else if (pct >= 40) msg = "Good start. Reread the tutorial and try again.";
+  else msg = "Worth another read through the tutorial, then come back and retry.";
+  resultEl.innerHTML = "You scored " + correct + " out of " + total + " (" + pct + "%).<br>" + msg +
+    '<br><button type="button" id="retry">Try again</button>';
+  resultEl.style.display = "block";
+  document.getElementById("retry").addEventListener("click", () => location.reload());
+  resultEl.scrollIntoView({ behavior: "smooth" });
+}
+</script>
+</body>
+</html>
